@@ -9,6 +9,10 @@ import {
 } from "lucide-react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { BrandLogo } from "@/components/BrandLogo";
+import {
+  BusinessAccordion,
+  type BusinessLine,
+} from "@/components/BusinessAccordion";
 import { ContactForm } from "@/components/ContactForm";
 import {
   EstateDossier,
@@ -86,10 +90,12 @@ const interdisciplinaryProfile = [
   },
 ];
 
-const businessLines = [
+const businessLines: BusinessLine[] = [
   {
-    number: "01",
+    id: "arquitectura-ingenieria",
     title: "Arquitectura e ingeniería",
+    summary:
+      "Diseño funcional, obras civiles rurales y documentación ejecutiva para proyectos productivos.",
     description:
       "Desarrollamos la base física y técnica de proyectos productivos, agroindustriales y energéticos desde el anteproyecto hasta la documentación ejecutiva. Articulamos criterios de implantación, eficiencia operativa y facilidad de mantenimiento con el entorno rural y las exigencias logísticas de cada operación.",
     deliverables: [
@@ -100,8 +106,10 @@ const businessLines = [
     ],
   },
   {
-    number: "02",
+    id: "desarrollo-agroforestal",
     title: "Desarrollo agroforestal",
+    summary:
+      "Ordenamiento por ambientes, cortinas forestales y sistemas silvopastoriles por etapas.",
     description:
       "Planificamos establecimientos agrícolas, ganaderos y forestales a partir de sus condiciones edáficas, hídricas y climáticas reales. Definimos unidades de manejo diferenciadas para equilibrar productividad, conservación del suelo e integración gradual de componente forestal.",
     deliverables: [
@@ -112,8 +120,10 @@ const businessLines = [
     ],
   },
   {
-    number: "03",
+    id: "ensayos-produccion",
     title: "Ensayos y producción diferenciada",
+    summary:
+      "Parcelas comparativas, validación de bioinsumos y evaluación de cultivos diferenciados.",
     description:
       "Estructuramos plataformas de validación agronómica en campo junto con semilleras, empresas de genética y proveedores de bioinsumos. El trabajo combina diseño estadístico de parcelas, seguimiento técnico de campaña y generación de datos comparables para evaluar cultivos diferenciados antes de escalar.",
     deliverables: [
@@ -124,8 +134,10 @@ const businessLines = [
     ],
   },
   {
-    number: "04",
+    id: "biomasa-bioenergia",
     title: "Biomasa y bioenergía",
+    summary:
+      "Valorización energética de biomasa, logística de acopio e integración agroindustrial.",
     description:
       "Analizamos oportunidades de valorización energética de biomasa residual y cultivos específicos mediante ingeniería conceptual y análisis técnico-económico. Estudiamos la disponibilidad real del recurso, la logística de acopio y la integración industrial para dimensionar soluciones consistentes.",
     deliverables: [
@@ -353,7 +365,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid gap-14 lg:grid-cols-[0.78fr_1.22fr]">
               <MotionSection>
-                <p className="eyebrow">01 / Institucional</p>
+                <p className="eyebrow">Institucional</p>
                 <h2 className="section-title">
                   Una base técnica para proyectos de largo plazo.
                 </h2>
@@ -437,12 +449,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 02 / Unidades de negocio — protagonismo absoluto a las filas técnicas */}
+        {/* Unidades de negocio — tarjetas interactivas expandibles */}
         <section className="section section-white" id="operaciones">
           <div className="mx-auto max-w-7xl px-6">
             <MotionSection className="section-heading-row">
               <div>
-                <p className="eyebrow">02 / Unidades de negocio</p>
+                <p className="eyebrow">Unidades de negocio</p>
                 <h2 className="section-title">
                   Capacidades técnicas y líneas de desarrollo.
                 </h2>
@@ -454,43 +466,9 @@ export default function Home() {
               </p>
             </MotionSection>
 
-            <ol className="business-ledger">
-              {businessLines.map((line, index) => (
-                <li key={line.number}>
-                  <MotionCard
-                    baseDelay={0.03}
-                    className="ledger-row"
-                    index={index}
-                    staggerStep={0.04}
-                  >
-                    <div className="ledger-title-col">
-                      <span className="ledger-number">{line.number}</span>
-                      <h3>{line.title}</h3>
-                    </div>
-
-                    <div className="ledger-body-col">
-                      <p className="ledger-desc">{line.description}</p>
-                    </div>
-
-                    <div className="ledger-deliverables-col">
-                      <span className="deliverables-label">
-                        Alcances y entregables
-                      </span>
-                      <ul className="deliverables-list">
-                        {line.deliverables.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="ledger-arrow"
-                        size={15}
-                      />
-                    </div>
-                  </MotionCard>
-                </li>
-              ))}
-            </ol>
+            <MotionSection delay={0.04}>
+              <BusinessAccordion items={businessLines} />
+            </MotionSection>
           </div>
         </section>
 
@@ -499,7 +477,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-6">
             <MotionSection className="section-heading-row">
               <div>
-                <p className="eyebrow">03 / Trayectoria y proyectos</p>
+                <p className="eyebrow">Trayectoria y proyectos</p>
                 <h2 className="section-title">
                   Proyectos territoriales e innovación aplicada.
                 </h2>
@@ -551,7 +529,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-6">
             <MotionSection className="section-heading-row">
               <div>
-                <p className="eyebrow">04 / Método de trabajo</p>
+                <p className="eyebrow">Método de trabajo</p>
                 <h2 className="section-title">
                   Del diagnóstico a una decisión técnicamente informada.
                 </h2>
@@ -590,7 +568,7 @@ export default function Home() {
         <section className="section section-forest-dark" id="sustentabilidad">
           <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.82fr_1.18fr]">
             <MotionSection>
-              <p className="eyebrow light">05 / Sustentabilidad y cumplimiento</p>
+              <p className="eyebrow light">Sustentabilidad y cumplimiento</p>
               <h2 className="section-title light-title">
                 Evaluar antes de intervenir. Proyectar con respaldo técnico.
               </h2>
@@ -659,7 +637,7 @@ export default function Home() {
         <section className="contact-section" id="contacto">
           <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr]">
             <MotionSection className="contact-copy">
-              <p className="eyebrow light">06 / Contacto corporativo</p>
+              <p className="eyebrow light">Contacto corporativo</p>
               <h2>Conversemos sobre el alcance de su proyecto.</h2>
               <p>
                 Canal directo para consultas técnicas, desarrollo de proyectos,

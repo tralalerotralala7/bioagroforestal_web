@@ -832,85 +832,121 @@ a {
   margin: 0 0 4px;
 }
 
-.business-ledger {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--forest);
-}
-
-.business-ledger > li {
-  border-bottom: 1px solid var(--line);
-}
-
-.ledger-row {
+.business-accordion {
   display: grid;
-  grid-template-columns: minmax(225px, 0.85fr) minmax(0, 1.35fr) minmax(245px, 0.92fr);
-  align-items: start;
-  gap: 32px;
-  padding: 32px 18px 32px 22px;
-  margin: 0 -18px 0 0;
-  box-shadow: inset 3px 0 0 transparent;
+  gap: 12px;
+}
+
+.accordion-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  background: var(--paper);
+  border-radius: 0;
   transition:
     background-color 220ms var(--ease-editorial),
-    box-shadow 220ms var(--ease-editorial);
+    border-color 220ms var(--ease-editorial),
+    border-left-color 220ms var(--ease-editorial);
 }
 
-.ledger-row:hover {
-  background: #f6f8f5;
-  box-shadow: inset 3px 0 0 var(--forest);
+.accordion-card:hover {
+  border-color: #c8d2c6;
+  border-left-color: var(--forest);
+  background: #f3f5f1;
 }
 
-.ledger-title-col {
+.accordion-card.is-open {
+  border-color: #c4cfc2;
+  border-left-color: var(--forest);
+  background: var(--white);
+}
+
+.accordion-trigger {
   display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 26px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.accordion-head-copy {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.5fr);
   align-items: baseline;
-  gap: 14px;
+  gap: 12px 32px;
+  flex: 1 1 auto;
 }
 
-.ledger-number {
-  color: #7c897d;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  font-variant-numeric: tabular-nums;
-  flex: 0 0 auto;
-  transition: color 220ms var(--ease-editorial);
-}
-
-.ledger-row:hover .ledger-number {
-  color: var(--forest);
-}
-
-.ledger-title-col h3 {
-  margin: 0;
+.accordion-title {
   color: var(--forest);
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 600;
-  font-style: normal;
   letter-spacing: -0.025em;
   line-height: 1.24;
 }
 
-.ledger-body-col {
-  max-width: 540px;
+.accordion-summary {
+  color: #56635a;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
-.ledger-desc {
+.accordion-indicator {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #6b786e;
+  transition:
+    transform 280ms var(--ease-editorial),
+    color 220ms var(--ease-editorial);
+}
+
+.accordion-card:hover .accordion-indicator,
+.accordion-indicator.is-open {
+  color: var(--forest);
+}
+
+.accordion-indicator.is-open {
+  transform: rotate(45deg);
+}
+
+.accordion-panel {
+  overflow: hidden;
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 36px;
+  padding: 22px 26px 28px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.accordion-description {
   margin: 0;
-  color: #48544c;
-  font-size: 13px;
-  line-height: 1.72;
-}
-
-.ledger-deliverables-col {
-  position: relative;
-  padding-right: 26px;
+  color: #424f46;
+  font-size: 13.5px;
+  line-height: 1.74;
+  max-width: 580px;
 }
 
 .deliverables-label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: #6b786e;
   font-size: 10px;
   font-weight: 600;
@@ -918,43 +954,29 @@ a {
   text-transform: uppercase;
 }
 
-.deliverables-list {
+.accordion-deliverables-list {
   display: grid;
-  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 22px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.deliverables-list li {
+.accordion-deliverables-list li {
   position: relative;
-  padding-left: 12px;
-  color: #36423a;
-  font-size: 12px;
-  line-height: 1.48;
+  padding-left: 13px;
+  color: #2f3b33;
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
-.deliverables-list li::before {
+.accordion-deliverables-list li::before {
   position: absolute;
   left: 0;
   top: 0;
   color: var(--gold);
   content: "–";
-}
-
-.ledger-arrow {
-  position: absolute;
-  top: 2px;
-  right: 0;
-  color: #829085;
-  transition:
-    transform 220ms var(--ease-editorial),
-    color 220ms var(--ease-editorial);
-}
-
-.ledger-row:hover .ledger-arrow {
-  transform: translateX(4px);
-  color: var(--forest);
 }
 
 /* ==========================================================================
@@ -1991,13 +2013,10 @@ a {
     font-size: 11.5px;
   }
 
-  .ledger-row {
-    grid-template-columns: 1fr 1.25fr;
-    gap: 16px 28px;
-  }
-
-  .ledger-deliverables-col {
-    grid-column: 2;
+  .accordion-head-copy,
+  .accordion-content {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .development-row {
@@ -2233,25 +2252,22 @@ a {
     padding: 20px 16px 18px;
   }
 
-  .ledger-row {
+  .accordion-trigger {
+    padding: 20px 18px;
+    gap: 16px;
+  }
+
+  .accordion-title {
+    font-size: 18px;
+  }
+
+  .accordion-content {
+    padding: 18px 18px 22px;
+    gap: 20px;
+  }
+
+  .accordion-deliverables-list {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 24px 0;
-    margin: 0;
-    box-shadow: none;
-  }
-
-  .ledger-row:hover {
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .ledger-deliverables-col {
-    padding-right: 0;
-  }
-
-  .ledger-arrow {
-    display: none;
   }
 
   .agronomic-table .col-criteria {
