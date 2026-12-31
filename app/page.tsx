@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   MapPin,
@@ -14,10 +13,7 @@ import {
   type BusinessLine,
 } from "@/components/BusinessAccordion";
 import { ContactForm } from "@/components/ContactForm";
-import {
-  EstateDossier,
-  type LaMilagrosaStage,
-} from "@/components/EstateDossier";
+import { EstateDossier } from "@/components/EstateDossier";
 import {
   InstitutionalTabs,
   type InstitutionalItem,
@@ -26,6 +22,12 @@ import {
   MethodologyStepper,
   type MethodologyPhase,
 } from "@/components/MethodologyStepper";
+import { NextSectionLink } from "@/components/NextSectionLink";
+import {
+  ProjectTabs,
+  type LaMilagrosaStage,
+  type MonitoringVariable,
+} from "@/components/ProjectTabs";
 import {
   HeroBackground,
   HeroItem,
@@ -181,7 +183,7 @@ const laMilagrosaStages: LaMilagrosaStage[] = [
   },
 ];
 
-const monitoringVariables = [
+const monitoringVariables: MonitoringVariable[] = [
   {
     label: "Identificación individual",
     detail:
@@ -318,14 +320,15 @@ export default function Home() {
                 </div>
               </HeroItem>
             </div>
+
+            <NextSectionLink
+              className="hero-next-link"
+              kicker="Continuar recorrido"
+              label="Institucional"
+              targetId="institucional"
+              variant="dark"
+            />
           </div>
-          <a
-            aria-label="Continuar al perfil institucional"
-            className="scroll-cue"
-            href="#institucional"
-          >
-            <ArrowDownRight aria-hidden="true" size={18} />
-          </a>
         </section>
 
         <section
@@ -421,6 +424,12 @@ export default function Home() {
                 </MotionSection>
               </div>
             </div>
+
+            <NextSectionLink
+              label="Unidades de negocio"
+              targetId="operaciones"
+              variant="light"
+            />
           </div>
         </section>
 
@@ -444,6 +453,12 @@ export default function Home() {
             <MotionSection delay={0.04}>
               <BusinessAccordion items={businessLines} />
             </MotionSection>
+
+            <NextSectionLink
+              label="Proyectos y escala territorial"
+              targetId="trayectoria"
+              variant="light"
+            />
           </div>
         </section>
 
@@ -463,38 +478,20 @@ export default function Home() {
               </p>
             </MotionSection>
 
-            <EstateDossier stages={laMilagrosaStages} />
+            <EstateDossier />
 
-            {/* Investigación y desarrollo */}
-            <MotionSection className="rd-section" delay={0.06}>
-              <div className="development-row">
-                <div className="development-heading">
-                  <p className="eyebrow">Investigación y desarrollo</p>
-                  <h3>Sistema de monitoreo ganadero implantable</h3>
-                  <p className="development-status">
-                    Línea de I+D en etapa de diseño conceptual y validación
-                    técnica.
-                  </p>
-                </div>
-                <div className="development-copy">
-                  <p>
-                    Programa orientado a ampliar el valor de la identificación
-                    electrónica individual en ganado bovino mediante un
-                    dispositivo implantable pasivo —sin baterías en el cuerpo
-                    del animal— articulado con lectores externos, criterios de
-                    bienestar animal y protocolos de validación en campo.
-                  </p>
-                  <dl className="monitoring-vars">
-                    {monitoringVariables.map((item) => (
-                      <div key={item.label}>
-                        <dt>{item.label}</dt>
-                        <dd>{item.detail}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
+            <MotionSection delay={0.06}>
+              <ProjectTabs
+                monitoringVariables={monitoringVariables}
+                stages={laMilagrosaStages}
+              />
             </MotionSection>
+
+            <NextSectionLink
+              label="Método de trabajo"
+              targetId="metodologia"
+              variant="light"
+            />
           </div>
         </section>
 
@@ -518,75 +515,89 @@ export default function Home() {
             <MotionSection delay={0.05}>
               <MethodologyStepper phases={processSteps} />
             </MotionSection>
+
+            <NextSectionLink
+              label="Sustentabilidad y cumplimiento"
+              targetId="sustentabilidad"
+              variant="light"
+            />
           </div>
         </section>
 
         {/* 05 / Sustentabilidad y cumplimiento (#162E22) */}
         <section className="section section-forest-dark" id="sustentabilidad">
-          <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.82fr_1.18fr]">
-            <MotionSection>
-              <p className="eyebrow light">Sustentabilidad y cumplimiento</p>
-              <h2 className="section-title light-title">
-                Evaluar antes de intervenir. Proyectar con respaldo técnico.
-              </h2>
-              <p className="section-intro light-intro">
-                Cada iniciativa parte de una línea de base ambiental y normativa
-                que ordena las decisiones de uso del suelo, infraestructura e
-                inversión.
-              </p>
-
-              <ul className="governance-rail">
-                <li>
-                  <span aria-hidden="true" className="rail-marker" />
-                  <div>
-                    <strong>Línea de base</strong>
-                    <small>Diagnóstico previo en campo</small>
-                  </div>
-                </li>
-                <li>
-                  <span aria-hidden="true" className="rail-marker" />
-                  <div>
-                    <strong>Marco normativo</strong>
-                    <small>Adecuación legal vigente</small>
-                  </div>
-                </li>
-                <li>
-                  <span aria-hidden="true" className="rail-marker" />
-                  <div>
-                    <strong>Registro auditable</strong>
-                    <small>Trazabilidad técnica continua</small>
-                  </div>
-                </li>
-              </ul>
-            </MotionSection>
-
-            <MotionSection delay={0.06}>
-              <div className="compliance-panel">
-                <h3>Criterios de gestión ambiental y cumplimiento</h3>
-                <p className="compliance-lead">
-                  Integramos variables ambientales, hídricas y regulatorias
-                  desde la etapa de anteproyecto, asegurando que cada desarrollo
-                  productivo cuente con trazabilidad técnica y adecuación al
-                  marco legal vigente.
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr]">
+              <MotionSection>
+                <p className="eyebrow light">Sustentabilidad y cumplimiento</p>
+                <h2 className="section-title light-title">
+                  Evaluar antes de intervenir. Proyectar con respaldo técnico.
+                </h2>
+                <p className="section-intro light-intro">
+                  Cada iniciativa parte de una línea de base ambiental y normativa
+                  que ordena las decisiones de uso del suelo, infraestructura e
+                  inversión.
                 </p>
 
-                <ul className="compliance-list">
-                  {complianceCriteria.map((item) => (
-                    <li key={item.area}>
-                      <div className="compliance-item-body">
-                        <strong>{item.area}</strong>
-                        <p>{item.text}</p>
-                      </div>
-                    </li>
-                  ))}
+                <ul className="governance-rail">
+                  <li>
+                    <span aria-hidden="true" className="rail-marker" />
+                    <div>
+                      <strong>Línea de base</strong>
+                      <small>Diagnóstico previo en campo</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true" className="rail-marker" />
+                    <div>
+                      <strong>Marco normativo</strong>
+                      <small>Adecuación legal vigente</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true" className="rail-marker" />
+                    <div>
+                      <strong>Registro auditable</strong>
+                      <small>Trazabilidad técnica continua</small>
+                    </div>
+                  </li>
                 </ul>
+              </MotionSection>
 
-                <p className="compliance-footnote">
-                  Marco de referencia alineado a buenas prácticas agroforestales
-                  y normativa provincial y nacional vigente.
-                </p>
-              </div>
-            </MotionSection>
+              <MotionSection delay={0.06}>
+                <div className="compliance-panel">
+                  <h3>Criterios de gestión ambiental y cumplimiento</h3>
+                  <p className="compliance-lead">
+                    Integramos variables ambientales, hídricas y regulatorias
+                    desde la etapa de anteproyecto, asegurando que cada desarrollo
+                    productivo cuente con trazabilidad técnica y adecuación al
+                    marco legal vigente.
+                  </p>
+
+                  <ul className="compliance-list">
+                    {complianceCriteria.map((item) => (
+                      <li key={item.area}>
+                        <div className="compliance-item-body">
+                          <strong>{item.area}</strong>
+                          <p>{item.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="compliance-footnote">
+                    Marco de referencia alineado a buenas prácticas agroforestales
+                    y normativa provincial y nacional vigente.
+                  </p>
+                </div>
+              </MotionSection>
+            </div>
+
+            <NextSectionLink
+              label="Contacto técnico y comercial"
+              targetId="contacto"
+              variant="dark"
+            />
           </div>
         </section>
 

@@ -4,17 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { MotionSection } from "@/components/MotionPrimitives";
 
-export type LaMilagrosaStage = {
-  stage: string;
-  title: string;
-  detail: string;
-  focus: string;
-};
-
-type EstateDossierProps = {
-  stages: LaMilagrosaStage[];
-};
-
 const OPENSTREETMAP_EMBED_URL =
   "https://www.openstreetmap.org/export/embed.html?bbox=-62.28%2C-30.18%2C-61.82%2C-29.78&layer=mapnik&marker=-30.0595%2C-62.1039";
 
@@ -23,10 +12,9 @@ const OPENSTREETMAP_VIEW_URL =
 
 /**
  * Memoria técnica de Estancia La Milagrosa en formato editorial claro:
- * tabla agronómica clásica, mapa real interactivo (OpenStreetMap)
- * y tres etapas técnicas de intervención.
+ * cabecera documental, tabla agronómica clásica y mapa real interactivo (OpenStreetMap).
  */
-export function EstateDossier({ stages }: EstateDossierProps) {
+export function EstateDossier() {
   return (
     <article className="estate-report">
       {/* Encabezado del proyecto */}
@@ -164,24 +152,6 @@ export function EstateDossier({ stages }: EstateDossierProps) {
           </div>
         </MotionSection>
       </div>
-
-      {/* Etapas de trabajo en formato editorial de 3 columnas */}
-      <MotionSection className="estate-axes-section" delay={0.06}>
-        <div className="report-subhead">
-          <h4>Etapas técnicas de trabajo</h4>
-          <span>Secuencia gradual de validación e inversión</span>
-        </div>
-        <ol className="estate-axes-grid">
-          {stages.map((item) => (
-            <li key={item.stage}>
-              <span className="axis-num">{item.stage}</span>
-              <h5>{item.title}</h5>
-              <p>{item.detail}</p>
-              <small className="axis-focus">{item.focus}</small>
-            </li>
-          ))}
-        </ol>
-      </MotionSection>
     </article>
   );
 }

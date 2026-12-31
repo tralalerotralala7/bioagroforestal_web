@@ -3,14 +3,15 @@
 import {
   AnimatePresence,
   motion,
+  useReducedMotion,
   useScroll,
   useSpring,
 } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { EDITORIAL_EASE } from "@/components/MotionPrimitives";
+import { scrollToSection } from "@/lib/smoothScroll";
 
 const links = [
   { href: "#institucional", id: "institucional", label: "Institucional" },
@@ -24,6 +25,17 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const shouldReduceMotion = useReducedMotion();
+
+  const handleAnchorClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
+    event.preventDefault();
+    setIsOpen(false);
+    setActiveId(targetId === "inicio" ? "" : targetId);
+    scrollToSection(targetId, Boolean(shouldReduceMotion));
+  };
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -80,32 +92,29 @@ export function SiteHeader() {
       className={`site-header z-50${isScrolled ? " is-scrolled" : ""}`}
     >
       <div className="header-inner mx-auto flex max-w-7xl items-center justify-between px-6">
-        <Link
+        <a
           aria-label="Bioagroforestal, ir al inicio"
           className="brand"
           href="#inicio"
-          onClick={() => {
-            setIsOpen(false);
-            setActiveId("");
-          }}
+          onClick={(e) => handleAnchorClick(e, "inicio")}
         >
           <BrandLogo alt="" className="brand-logo" preload sizes="70px" />
           <span className="brand-caption-group">
             <span className="brand-caption">Bioagroforestal</span>
             <span className="brand-subcaption">Ingeniería y territorio</span>
           </span>
-        </Link>
+        </a>
 
         <nav aria-label="Navegación principal" className="desktop-nav">
           {links.map((link) => {
             const isActive = activeId === link.id;
             return (
-              <Link
+              <a
                 aria-current={isActive ? "location" : undefined}
                 className={`nav-link${isActive ? " is-active" : ""}`}
                 href={link.href}
                 key={link.href}
-                onClick={() => setActiveId(link.id)}
+                onClick={(e) => handleAnchorClick(e, link.id)}
               >
                 <span className="nav-link-label">{link.label}</span>
                 {isActive && (
@@ -119,17 +128,21 @@ export function SiteHeader() {
                     }}
                   />
                 )}
-              </Link>
+              </a>
             );
           })}
         </nav>
 
-        <Link className="header-contact" href="#contacto">
+        <a
+          className="header-contact"
+          href="#contacto"
+          onClick={(e) => handleAnchorClick(e, "contacto")}
+        >
           <span>Contacto comercial</span>
           <span aria-hidden="true" className="header-contact-arrow">
             ↗
           </span>
-        </Link>
+        </a>
 
         <button
           aria-controls="mobile-navigation"
@@ -164,31 +177,28 @@ export function SiteHeader() {
               {links.map((link) => {
                 const isActive = activeId === link.id;
                 return (
-                  <Link
+                  <a
                     aria-current={isActive ? "location" : undefined}
                     className={isActive ? "is-active" : undefined}
                     href={link.href}
                     key={link.href}
-                    onClick={() => {
-                      setActiveId(link.id);
-                      setIsOpen(false);
-                    }}
+                    onClick={(e) => handleAnchorClick(e, link.id)}
                   >
                     <span>{link.label}</span>
                     {isActive && (
                       <span aria-hidden="true" className="mobile-active-dot" />
                     )}
-                  </Link>
+                  </a>
                 );
               })}
-              <Link
+              <a
                 className="mobile-contact"
                 href="#contacto"
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleAnchorClick(e, "contacto")}
               >
                 <span>Contacto comercial</span>
                 <span aria-hidden="true">↗</span>
-              </Link>
+              </a>
             </div>
           </motion.nav>
         )}
