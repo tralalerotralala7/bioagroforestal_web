@@ -19,6 +19,14 @@ import {
   type LaMilagrosaStage,
 } from "@/components/EstateDossier";
 import {
+  InstitutionalTabs,
+  type InstitutionalItem,
+} from "@/components/InstitutionalTabs";
+import {
+  MethodologyStepper,
+  type MethodologyPhase,
+} from "@/components/MethodologyStepper";
+import {
   HeroBackground,
   HeroItem,
   MotionCard,
@@ -49,7 +57,7 @@ const whatsappHref = hasWhatsApp
     )}`
   : "";
 
-const institutionalDisciplines = [
+const institutionalDisciplines: InstitutionalItem[] = [
   {
     title: "Diseño arquitectónico e ingeniería",
     description:
@@ -72,20 +80,20 @@ const institutionalDisciplines = [
   },
 ];
 
-const interdisciplinaryProfile = [
+const interdisciplinaryProfile: InstitutionalItem[] = [
   {
-    area: "Ingeniería civil y rural",
-    detail:
+    title: "Ingeniería civil y rural",
+    description:
       "Diseño de infraestructura de soporte, trazado de red vial interna, alcantarillado, reservas de agua y documentación ejecutiva para obras productivas y energéticas.",
   },
   {
-    area: "Agronomía y forestación",
-    detail:
+    title: "Agronomía y forestación",
+    description:
       "Caracterización de ambientes, protocolos de ensayos comparativos, selección de especies forestales y esquemas productivos agrícolas y silvopastoriles.",
   },
   {
-    area: "Gestión territorial y ambiental",
-    detail:
+    title: "Gestión territorial y ambiental",
+    description:
       "Articulación entre diagnóstico catastral, línea de base ambiental y marco regulatorio vigente para respaldar decisiones de uso del suelo y financiamiento.",
   },
 ];
@@ -151,21 +159,21 @@ const businessLines: BusinessLine[] = [
 
 const laMilagrosaStages: LaMilagrosaStage[] = [
   {
-    stage: "Etapa 01",
+    stage: "Línea de base",
     title: "Relevamiento topográfico, edáfico e hídrico",
     detail:
       "Validación catastral y georreferenciación del polígono, curvas de nivel, muestreo físico-químico de suelos, estudio de escurrimiento en sectores bajos (1.000 ha) y evaluación de cobertura vegetal y disponibilidad de agua.",
     focus: "Objetivo: línea de base técnica y aptitud real por ambiente",
   },
   {
-    stage: "Etapa 02",
+    stage: "Validación",
     title: "Delimitación de áreas agrícolas y ensayos",
     detail:
       "Zonificación gradual del área agrícola preliminar (3.000 ha), definición de esquemas de rotación, instalación de parcelas piloto para semilleras y bioinsumos, y evaluación comercial de cultivos diferenciados.",
     focus: "Objetivo: validar desempeño agronómico y acuerdos antes de escalar",
   },
   {
-    stage: "Etapa 03",
+    stage: "Infraestructura",
     title: "Infraestructura y escalamiento productivo",
     detail:
       "Proyecto ejecutivo de accesos y red vial interna, cerramientos perimetrales, obras hidráulicas, áreas de acopio e infraestructura de soporte logístico y bioenergético alineada a la expansión productiva.",
@@ -191,30 +199,30 @@ const monitoringVariables = [
   },
 ];
 
-const processSteps = [
+const processSteps: MethodologyPhase[] = [
   {
-    number: "01",
+    id: "diagnostico",
     title: "Diagnóstico",
     text: "Relevamiento inicial de objetivos productivos, antecedentes dominiales y catastrales, restricciones normativas, accesibilidad y condiciones edafoclimáticas del predio o instalación.",
     output:
       "Informe de situación inicial con restricciones, vacíos de información y prioridades de estudio.",
   },
   {
-    number: "02",
+    id: "alternativas",
     title: "Alternativas",
     text: "Modelado comparativo de escenarios técnicos, alternativas de implantación, secuencias de desarrollo por etapas y evaluación preliminar de requerimientos de inversión y operación.",
     output:
       "Matriz comparativa de escenarios para seleccionar el esquema de mayor consistencia técnica y económica.",
   },
   {
-    number: "03",
+    id: "desarrollo-tecnico",
     title: "Desarrollo técnico",
     text: "Elaboración de documentación ejecutiva, planos de implantación, especificaciones de obras e instalaciones, protocolos de ensayo y coordinación entre especialidades intervinientes.",
     output:
       "Legajo técnico completo listo para cotización, gestión de permisos y ejecución ordenada.",
   },
   {
-    number: "04",
+    id: "acompanamiento",
     title: "Acompañamiento",
     text: "Asistencia técnica durante la puesta en marcha, supervisión de hitos críticos de obra o implantación, lectura de resultados de campaña y ajustes operativos sobre datos reales.",
     output:
@@ -224,17 +232,14 @@ const processSteps = [
 
 const complianceCriteria = [
   {
-    number: "01",
     area: "Ambiental",
     text: "Caracterización ambiental por unidad de paisaje y aptitud de suelo.",
   },
   {
-    number: "02",
     area: "Normativo",
     text: "Revisión integral de requisitos legales, ordenamiento territorial y permisos aplicables.",
   },
   {
-    number: "03",
     area: "Trazabilidad",
     text: "Protocolos de registro y trazabilidad alineados a los estándares del mercado de destino.",
   },
@@ -406,43 +411,13 @@ export default function Home() {
                     edáfico y evaluación económica, evitando decisiones aisladas
                     que encarezcan la operación o comprometan el recurso.
                   </p>
-                  <p className="institution-detail">
-                    Cada proyecto parte del territorio real: primero se relevan
-                    suelo, relieve, drenaje, accesos y marco normativo; recién
-                    después se definen obras, implantaciones y etapas de
-                    inversión. Este enfoque permite estructurar desarrollos
-                    productivos sólidos, escalables y verificables antes de
-                    comprometer capital intensivo.
-                  </p>
                 </MotionSection>
 
-                <dl className="disciplines-list">
-                  {institutionalDisciplines.map((item, index) => (
-                    <MotionCard
-                      baseDelay={0.05}
-                      className="discipline-item"
-                      index={index}
-                      key={item.title}
-                      staggerStep={0.04}
-                    >
-                      <dt>{item.title}</dt>
-                      <dd>{item.description}</dd>
-                    </MotionCard>
-                  ))}
-                </dl>
-
-                <MotionSection className="interdisciplinary-block" delay={0.08}>
-                  <div className="block-kicker">
-                    Perfil técnico e interdisciplinario
-                  </div>
-                  <div className="interdisciplinary-grid">
-                    {interdisciplinaryProfile.map((item) => (
-                      <div key={item.area}>
-                        <h3>{item.area}</h3>
-                        <p>{item.detail}</p>
-                      </div>
-                    ))}
-                  </div>
+                <MotionSection delay={0.08}>
+                  <InstitutionalTabs
+                    specialties={interdisciplinaryProfile}
+                    technicalFocus={institutionalDisciplines}
+                  />
                 </MotionSection>
               </div>
             </div>
@@ -490,10 +465,9 @@ export default function Home() {
 
             <EstateDossier stages={laMilagrosaStages} />
 
-            {/* Proyecto 02 — Investigación y desarrollo */}
+            {/* Investigación y desarrollo */}
             <MotionSection className="rd-section" delay={0.06}>
               <div className="development-row">
-                <div className="development-number">02</div>
                 <div className="development-heading">
                   <p className="eyebrow">Investigación y desarrollo</p>
                   <h3>Sistema de monitoreo ganadero implantable</h3>
@@ -524,7 +498,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 04 / Método de trabajo */}
+        {/* Método de trabajo — recorrido interactivo por fases */}
         <section className="section section-paper" id="metodologia">
           <div className="mx-auto max-w-7xl px-6">
             <MotionSection className="section-heading-row">
@@ -540,27 +514,10 @@ export default function Home() {
                 definición.
               </p>
             </MotionSection>
-            <div className="process-grid">
-              {processSteps.map((step, index) => (
-                <MotionCard
-                  baseDelay={0.03}
-                  className="process-step-wrap"
-                  index={index}
-                  key={step.number}
-                  staggerStep={0.04}
-                >
-                  <article className="process-step">
-                    <span className="process-number">{step.number}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                    <p className="process-output-note">
-                      <strong>Qué evalúa / recibe:</strong> {step.output}
-                    </p>
-                    <span aria-hidden="true" className="process-step-line" />
-                  </article>
-                </MotionCard>
-              ))}
-            </div>
+
+            <MotionSection delay={0.05}>
+              <MethodologyStepper phases={processSteps} />
+            </MotionSection>
           </div>
         </section>
 
@@ -578,29 +535,29 @@ export default function Home() {
                 inversión.
               </p>
 
-              <ol className="governance-rail">
+              <ul className="governance-rail">
                 <li>
-                  <span>01</span>
+                  <span aria-hidden="true" className="rail-marker" />
                   <div>
                     <strong>Línea de base</strong>
                     <small>Diagnóstico previo en campo</small>
                   </div>
                 </li>
                 <li>
-                  <span>02</span>
+                  <span aria-hidden="true" className="rail-marker" />
                   <div>
                     <strong>Marco normativo</strong>
                     <small>Adecuación legal vigente</small>
                   </div>
                 </li>
                 <li>
-                  <span>03</span>
+                  <span aria-hidden="true" className="rail-marker" />
                   <div>
                     <strong>Registro auditable</strong>
                     <small>Trazabilidad técnica continua</small>
                   </div>
                 </li>
-              </ol>
+              </ul>
             </MotionSection>
 
             <MotionSection delay={0.06}>
@@ -613,17 +570,16 @@ export default function Home() {
                   marco legal vigente.
                 </p>
 
-                <ol className="compliance-list">
+                <ul className="compliance-list">
                   {complianceCriteria.map((item) => (
-                    <li key={item.number}>
-                      <span className="compliance-index">{item.number}</span>
+                    <li key={item.area}>
                       <div className="compliance-item-body">
                         <strong>{item.area}</strong>
                         <p>{item.text}</p>
                       </div>
                     </li>
                   ))}
-                </ol>
+                </ul>
 
                 <p className="compliance-footnote">
                   Marco de referencia alineado a buenas prácticas agroforestales
