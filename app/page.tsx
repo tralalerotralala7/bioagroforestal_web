@@ -472,10 +472,7 @@ export default function Home() {
                   Proyectos territoriales e innovación aplicada.
                 </h2>
               </div>
-              <p className="section-intro">
-                Iniciativas estructuradas mediante relevamiento técnico,
-                planificación por etapas e integración interdisciplinaria.
-              </p>
+              
             </MotionSection>
 
             <EstateDossier />

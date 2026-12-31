@@ -7,9 +7,9 @@
   --soil: #2c3531;
   --paper: #f7f8f6;
   --cream: #f7f6f2;
-  --stone: #f4f3ee;
-  --sand: #ece9e0;
-  --sage-line: #bec6ba;
+   --stone: #bddbbf;
+  --sand: #bddbbf;
+  --sage-line: #8ab08d;
   --forest-panel: #162e22;
   --forest-contact: #10241a;
   --white: #ffffff;
@@ -276,6 +276,7 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
+  filter: brightness(1.12) contrast(1.04) saturate(1.08);
 }
 
 .hero-overlay {
@@ -286,16 +287,16 @@ a {
   background:
     linear-gradient(
       180deg,
-      rgba(16, 38, 28, 0.34) 0%,
-      rgba(16, 38, 28, 0) 20%,
-      rgba(16, 38, 28, 0) 78%,
-      rgba(16, 38, 28, 0.42) 100%
+      rgba(16, 38, 28, 0.22) 0%,
+      rgba(16, 38, 28, 0) 18%,
+      rgba(16, 38, 28, 0) 80%,
+      rgba(16, 38, 28, 0.30) 100%
     ),
     linear-gradient(
       95deg,
-      rgba(16, 38, 28, 0.92) 0%,
-      rgba(18, 43, 32, 0.78) 52%,
-      rgba(18, 43, 32, 0.35) 100%
+      rgba(16, 38, 28, 0.76) 0%,
+      rgba(18, 43, 32, 0.44) 48%,
+      rgba(18, 43, 32, 0.08) 100%
     );
 }
 
@@ -838,7 +839,7 @@ a {
 }
 
 .institution-content {
-  padding-top: 24px;
+  padding-top: 50px;
 }
 
 .body-large {
@@ -1213,7 +1214,7 @@ a {
 }
 
 .estate-place {
-  margin: 0 0 8px;
+  margin: 0 5 15px;
   color: #667369;
   font-size: 11px;
   font-weight: 500;
@@ -1222,7 +1223,7 @@ a {
 }
 
 .estate-report-head h3 {
-  margin: 0;
+  margin: 0 0 100;
   color: var(--forest-deep);
   font-family: var(--font-heading);
   font-size: clamp(28px, 2.8vw, 36px);
@@ -1233,11 +1234,11 @@ a {
 }
 
 .estate-summary {
-  margin: 0;
+  margin: -15 -547;
   color: #465249;
   font-size: 14px;
   line-height: 1.72;
-  max-width: 600px;
+  max-width: 670px;
 }
 
 .estate-report-grid {
@@ -1454,8 +1455,9 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 32px;
-  border-bottom: 1px solid #d4d0c5;
+  border-bottom: 1px solid var(--forest);
 }
+
 
 .project-tab {
   position: relative;
@@ -1500,8 +1502,9 @@ a {
 
 .project-tabpanel {
   padding: 40px 0 16px;
-  border-bottom: 1px solid #d4d0c5;
+  border-bottom: 1px solid var(--forest);
 }
+
 
 .project-panel-head {
   margin-bottom: 24px;

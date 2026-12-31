@@ -101,7 +101,6 @@ export function SiteHeader() {
           <BrandLogo alt="" className="brand-logo" preload sizes="70px" />
           <span className="brand-caption-group">
             <span className="brand-caption">Bioagroforestal</span>
-            <span className="brand-subcaption">Ingeniería y territorio</span>
           </span>
         </a>
 
