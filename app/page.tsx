@@ -21,6 +21,7 @@ import {
   MotionSection,
 } from "@/components/MotionPrimitives";
 import { SiteHeader } from "@/components/SiteHeader";
+import { withBasePath } from "@/lib/site";
 
 /**
  * Número corporativo de WhatsApp en formato internacional sin '+' ni espacios
@@ -241,7 +242,7 @@ export default function Home() {
               priority
               quality={95}
               sizes="100vw"
-              src="/images/hero-campo-hd.jpg"
+              src={withBasePath("/images/hero-campo-hd.jpg")}
             />
           </HeroBackground>
           <div aria-hidden="true" className="hero-overlay" />
@@ -375,7 +376,7 @@ export default function Home() {
                       className="editorial-image"
                       fill
                       sizes="(max-width: 1024px) 100vw, 440px"
-                      src="/images/operaciones-territorio.jpg"
+                      src={withBasePath("/images/operaciones-territorio.jpg")}
                     />
                   </div>
                   <figcaption>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { withBasePath } from "@/lib/site";
 
 type BrandLogoProps = {
   className?: string;
@@ -109,7 +110,7 @@ export function BrandLogo({
       onError={() => setImageError(true)}
       preload={preload}
       sizes={sizes}
-      src="/images/logo-bioagroforestal.png"
+      src={withBasePath("/images/logo-bioagroforestal.png")}
       width={1448}
     />
   );
